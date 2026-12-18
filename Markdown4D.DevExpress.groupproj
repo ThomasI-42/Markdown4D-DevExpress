@@ -1,0 +1,72 @@
+<Project xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+    <PropertyGroup>
+        <ProjectGuid>{5E0B7C1D-94A2-4F3B-8D57-2C6E9A41F8B3}</ProjectGuid>
+    </PropertyGroup>
+    <ItemGroup>
+        <Projects Include="Lib\Markdown4D\packages\Markdown4D.Core.dproj">
+            <Dependencies/>
+        </Projects>
+        <Projects Include="Lib\Markdown4D\packages\Markdown4D.Vcl.dproj">
+            <Dependencies>Lib\Markdown4D\packages\Markdown4D.Core.dproj</Dependencies>
+        </Projects>
+        <Projects Include="packages\Markdown4D.Vcl.DevExpress.dproj">
+            <Dependencies>Lib\Markdown4D\packages\Markdown4D.Vcl.dproj</Dependencies>
+        </Projects>
+        <Projects Include="Tests\Markdown4D.Vcl.DevExpress.Tests.dproj">
+            <Dependencies/>
+        </Projects>
+    </ItemGroup>
+    <ProjectExtensions>
+        <Borland.Personality>Default.Personality.12</Borland.Personality>
+        <Borland.ProjectType/>
+        <BorlandProject>
+            <Default.Personality/>
+        </BorlandProject>
+    </ProjectExtensions>
+    <Target Name="Markdown4D_Core">
+        <MSBuild Projects="Lib\Markdown4D\packages\Markdown4D.Core.dproj"/>
+    </Target>
+    <Target Name="Markdown4D_Core:Clean">
+        <MSBuild Projects="Lib\Markdown4D\packages\Markdown4D.Core.dproj" Targets="Clean"/>
+    </Target>
+    <Target Name="Markdown4D_Core:Make">
+        <MSBuild Projects="Lib\Markdown4D\packages\Markdown4D.Core.dproj" Targets="Make"/>
+    </Target>
+    <Target Name="Markdown4D_Vcl" DependsOnTargets="Markdown4D_Core">
+        <MSBuild Projects="Lib\Markdown4D\packages\Markdown4D.Vcl.dproj"/>
+    </Target>
+    <Target Name="Markdown4D_Vcl:Clean">
+        <MSBuild Projects="Lib\Markdown4D\packages\Markdown4D.Vcl.dproj" Targets="Clean"/>
+    </Target>
+    <Target Name="Markdown4D_Vcl:Make">
+        <MSBuild Projects="Lib\Markdown4D\packages\Markdown4D.Vcl.dproj" Targets="Make"/>
+    </Target>
+    <Target Name="Markdown4D_Vcl_DevExpress" DependsOnTargets="Markdown4D_Vcl">
+        <MSBuild Projects="packages\Markdown4D.Vcl.DevExpress.dproj"/>
+    </Target>
+    <Target Name="Markdown4D_Vcl_DevExpress:Clean">
+        <MSBuild Projects="packages\Markdown4D.Vcl.DevExpress.dproj" Targets="Clean"/>
+    </Target>
+    <Target Name="Markdown4D_Vcl_DevExpress:Make">
+        <MSBuild Projects="packages\Markdown4D.Vcl.DevExpress.dproj" Targets="Make"/>
+    </Target>
+    <Target Name="Markdown4D_Vcl_DevExpress_Tests">
+        <MSBuild Projects="Tests\Markdown4D.Vcl.DevExpress.Tests.dproj"/>
+    </Target>
+    <Target Name="Markdown4D_Vcl_DevExpress_Tests:Clean">
+        <MSBuild Projects="Tests\Markdown4D.Vcl.DevExpress.Tests.dproj" Targets="Clean"/>
+    </Target>
+    <Target Name="Markdown4D_Vcl_DevExpress_Tests:Make">
+        <MSBuild Projects="Tests\Markdown4D.Vcl.DevExpress.Tests.dproj" Targets="Make"/>
+    </Target>
+    <Target Name="Build">
+        <CallTarget Targets="Markdown4D_Core;Markdown4D_Vcl;Markdown4D_Vcl_DevExpress;Markdown4D_Vcl_DevExpress_Tests"/>
+    </Target>
+    <Target Name="Clean">
+        <CallTarget Targets="Markdown4D_Core:Clean;Markdown4D_Vcl:Clean;Markdown4D_Vcl_DevExpress:Clean;Markdown4D_Vcl_DevExpress_Tests:Clean"/>
+    </Target>
+    <Target Name="Make">
+        <CallTarget Targets="Markdown4D_Core:Make;Markdown4D_Vcl:Make;Markdown4D_Vcl_DevExpress:Make;Markdown4D_Vcl_DevExpress_Tests:Make"/>
+    </Target>
+    <Import Project="$(BDS)\Bin\CodeGear.Group.Targets" Condition="Exists('$(BDS)\Bin\CodeGear.Group.Targets')"/>
+</Project>

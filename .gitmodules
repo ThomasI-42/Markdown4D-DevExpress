@@ -1,0 +1,4 @@
+[submodule "Lib/Markdown4D"]
+	path = Lib/Markdown4D
+	url = https://github.com/ThomasI-42/Markdown4D.git
+	branch = feature/printing
